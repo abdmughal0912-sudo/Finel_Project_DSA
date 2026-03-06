@@ -1,0 +1,143 @@
+# ======================================================
+# GENERATE-AND-TEST ALGORITHM
+# ======================================================
+
+# 1️⃣ Concept
+
+- Generate-and-Test is a **basic problem-solving algorithm**.
+- It **generates possible solutions** and **tests each** for correctness.
+- Used in **search problems** where the solution space can be enumerated.
+- Example: 8-Puzzle, Sudoku, N-Queens
+
+Key Idea:
+1. Generate candidate solution
+2. Test if it satisfies goal
+3. If yes → return solution
+4. If no → generate next candidate
+5. Repeat until solution found or all candidates exhausted
+
+---
+
+# 2️⃣ Flow Diagram (ASCII)
+
+Start
+  |
+  v
+Generate Candidate → Test Candidate? 
+  |                  |
+  | Yes              | No
+  v                  v
+Goal Found        Generate Next Candidate
+  |
+  v
+End
+
+---
+
+# 3️⃣ Example: 8-Puzzle Problem
+
+## Initial State:
+
++---+---+---+
+| 2 | 8 | 3 |
++---+---+---+
+| 1 | 6 | 4 |
++---+---+---+
+| 7 |   | 5 |
++---+---+---+
+
+## Goal State:
+
++---+---+---+
+| 1 | 2 | 3 |
++---+---+---+
+| 4 | 5 | 6 |
++---+---+---+
+| 7 | 8 |   |
++---+---+---+
+
+---
+
+# 4️⃣ Generate-and-Test Process for 8-Puzzle
+
+1️⃣ Generate all possible moves from current state (blank tile moves)
+2️⃣ Test if any generated state is the **goal**
+3️⃣ If yes → return solution
+4️⃣ If no → continue generating next states
+
+---
+
+# 5️⃣ Partial Search Tree (ASCII)
+
+Initial State: [2 8 3 | 1 6 4 | 7 _ 5]
+
+          [2 8 3 | 1 6 4 | 7 _ 5]
+            /           \
+Move blank Left       Move blank Up
+[2 8 3 | 1 _ 4 | 7 6 5]   [2 8 3 | 1 6 4 | _ 7 5]
+            |                       |
+          Move next             Move next
+      [ ... ]                  [ ... ]
+Continue until goal reached
+
+Notes:
+- Each node = candidate state
+- Edges = possible moves
+- Testing occurs at each node
+
+---
+
+# 6️⃣ Steps (Tabular Form)
+
+| Step | Candidate State          | Test Result       |
+|------|-------------------------|-----------------|
+| 1    | Initial state           | Not Goal        |
+| 2    | Move blank left         | Not Goal        |
+| 3    | Move blank up           | Not Goal        |
+| 4    | Continue generating     | ...             |
+| n    | Goal state reached      | Goal Found ✅    |
+
+---
+
+# 7️⃣ Pros and Cons
+
+Pros:
+- Simple to implement
+- Works for **any problem** with clear goal test
+- Guaranteed to find solution if one exists
+
+Cons:
+- Inefficient for **large search spaces**
+- No guidance toward solution → blind search
+- May generate **many useless candidates**
+- High **time and space complexity**
+
+---
+
+# 8️⃣ Complexity
+
+- Time Complexity: O(b^m)  
+  b = branching factor, m = maximum depth of search
+- Space Complexity: O(m) (if implemented DFS style) or O(b^m) (if BFS style)
+
+---
+
+# 9️⃣ Variations / Enhancements
+
+- **Heuristic Generate-and-Test**: only generate promising candidates
+- **Iterative Deepening Generate-and-Test**: combines depth limit to control space
+- Can be integrated with **A*, BFS, DFS** for better efficiency
+
+---
+
+# 10️⃣ Summary
+
+- Generate-and-Test is the **foundation of many search algorithms**
+- Very intuitive and easy to understand
+- Best for **small or constrained search problems**
+- For large search spaces, use **informed search / heuristics**  
+
+---
+
+# END OF GENERATE-AND-TEST ALGORITHM FILE
+# ======================================================

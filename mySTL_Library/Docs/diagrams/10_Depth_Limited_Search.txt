@@ -1,0 +1,167 @@
+# ======================================================
+# DEPTH LIMITED SEARCH (DLS)
+# ======================================================
+
+# 1️⃣ Concept
+
+Depth Limited Search (DLS) is a modified version of DFS.
+It explores the graph/tree depth-first but only up to a 
+predefined depth limit.
+
+It prevents infinite recursion in infinite-depth trees.
+
+Key Idea:
+- Same as DFS
+- Stop expanding nodes when depth == limit
+
+--------------------------------------------------------
+
+# 2️⃣ Example Tree
+
+              A (Depth 0)
+            /   \
+           B     C  (Depth 1)
+          / \     \
+         D   E     F  (Depth 2)
+        /
+       G                (Depth 3)
+
+Goal Node: G
+Depth Limit = 2
+
+--------------------------------------------------------
+
+# 3️⃣ Depth Levels
+
+Depth 0 → A
+Depth 1 → B, C
+Depth 2 → D, E, F
+Depth 3 → G
+
+Since Limit = 2,
+Nodes deeper than level 2 will NOT be explored.
+
+--------------------------------------------------------
+
+# 4️⃣ Step-by-Step Execution (Limit = 2)
+
+Start at A (Depth 0)
+
+Stack: [A]
+
+Step 1:
+Visit A
+Push B
+Stack: [B]
+
+Step 2:
+Visit B
+Push D
+Stack: [D]
+
+Step 3:
+Visit D
+Depth = 2 (limit reached)
+DO NOT expand D further
+(G is not explored ❌)
+
+Backtrack
+Stack: []
+
+Step 4:
+Push E
+Visit E (Depth 2)
+Limit reached → stop expansion
+
+Step 5:
+Back to A
+Push C
+Visit C (Depth 1)
+
+Step 6:
+Push F
+Visit F (Depth 2)
+Limit reached → stop expansion
+
+Search Ends.
+
+--------------------------------------------------------
+
+# 5️⃣ Result
+
+Visited Order:
+A → B → D → E → C → F
+
+Goal G NOT found because:
+Depth(G) = 3 > Limit(2)
+
+This situation is called:
+"CUTOFF"
+
+--------------------------------------------------------
+
+# 6️⃣ Now Increase Limit to 3
+
+Depth Limit = 3
+
+Execution:
+
+A → B → D → G
+
+Goal FOUND ✅
+
+--------------------------------------------------------
+
+# 7️⃣ Stack Visualization (Limit = 2)
+
+Initial:
+Stack: [A]
+
+After exploring B branch:
+Stack: []
+
+After exploring C branch:
+Stack: []
+
+Search complete.
+
+--------------------------------------------------------
+
+# 8️⃣ DLS Properties
+
+✔ Uses Stack (like DFS)
+✔ Prevents infinite depth problem
+✔ May return CUTOFF if goal deeper than limit
+
+Time Complexity:
+O(b^l)
+b = branching factor
+l = depth limit
+
+Space Complexity:
+O(b * l)
+
+--------------------------------------------------------
+
+# 9️⃣ When to Use DLS?
+
+- When depth of solution is known
+- When infinite-depth search space exists
+- Used inside Iterative Deepening Search (IDS)
+
+--------------------------------------------------------
+
+# 🔟 Comparison with DFS
+
+DFS:
+- May go infinitely deep
+- No depth restriction
+
+DLS:
+- Stops at predefined depth
+- Safer for deep/infinite trees
+
+--------------------------------------------------------
+
+# END OF DEPTH LIMITED SEARCH
+# ======================================================

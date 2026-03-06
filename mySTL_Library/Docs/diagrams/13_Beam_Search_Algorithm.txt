@@ -1,0 +1,151 @@
+# ======================================================
+# BEAM SEARCH ALGORITHM
+# ======================================================
+
+# 1️⃣ Concept
+
+- Beam Search is a **heuristic search algorithm** based on **Best-First Search**.
+- It explores the search space **level by level**, but only keeps a **limited number of best nodes** at each level.
+- Uses a parameter **beam width (k)** to restrict memory and computation.
+
+Key Idea:
+1. At each level, generate all successors of nodes in the beam
+2. Keep **only top k nodes** based on heuristic (lowest h(n) or highest score)
+3. Repeat until goal is found or all nodes exhausted
+
+Advantages:
+- Reduces memory usage compared to Best-First Search
+- Useful for large search spaces (e.g., NLP, pathfinding)
+
+Disadvantages:
+- Not guaranteed to find optimal solution (may discard better nodes)
+- Quality depends on beam width k
+
+---
+
+# 2️⃣ Example Graph
+
+Consider the following graph with heuristic values h(n):
+
+        A(h=4)
+       /     \
+   B(h=2)    C(h=5)
+    /  \       \
+ D(h=6) E(h=1)  F(h=3)
+
+Goal Node: E  
+Beam Width (k) = 2
+
+---
+
+# 3️⃣ Step-by-Step Execution (Beam Width = 2)
+
+## Step 0: Initialize Beam
+Beam: [A(h=4)]
+Visited: []
+
+---
+
+## Step 1: Expand A
+Successors: B(h=2), C(h=5)
+Select top k=2 nodes based on heuristic:
+Beam: [B(h=2), C(h=5)]
+Visited: [A]
+
+---
+
+## Step 2: Expand Beam Nodes
+Expand B → D(h=6), E(h=1)  
+Expand C → F(h=3)
+
+All successors: D(h=6), E(h=1), F(h=3)  
+
+Select top k=2 nodes based on heuristic:
+Beam: [E(h=1), F(h=3)]  
+Visited: [A, B, C]
+
+---
+
+## Step 3: Expand Beam Nodes
+Expand E → goal found ✅  
+Beam: [F(h=3)]  
+Visited: [A, B, C, E]
+
+---
+
+# 4️⃣ Beam Search Traversal Order
+
+A → B → C → E (Goal Found)
+
+- F was still in beam but not needed after goal reached
+
+---
+
+# 5️⃣ Priority / Beam Queue Visualization
+
+Step-by-Step:
+
+1. Start:
+Beam: [A(4)]
+
+2. Expand A:
+Beam: [B(2), C(5)]
+
+3. Expand Beam (B, C):
+Beam: [E(1), F(3)]
+
+4. Expand Beam (E, F):
+Beam: [F(3)]  
+Goal found.
+
+---
+
+# 6️⃣ ASCII Diagram (Search Tree / Beam Width Highlighted)
+
+Level 0:
+            [A(4)]
+
+Level 1 (Expand A):
+        [B(2)]   [C(5)]   ← Beam width = 2
+
+Level 2 (Expand B,C):
+    [D(6)]  [E(1)]  [F(3)]
+    Keep top 2 → [E(1), F(3)]
+
+Level 3 (Expand E,F):
+    E → Goal Found ✅
+
+---
+
+# 7️⃣ Notes
+
+- Beam Width (k) controls:
+    - Memory usage  
+    - Number of nodes kept per level  
+
+- Small k → faster, but may miss goal  
+- Large k → closer to Best-First Search, more memory  
+
+- Time Complexity: O(b * k * d)  
+  b = branching factor, k = beam width, d = depth  
+- Space Complexity: O(k) per level  
+
+- Beam Search is widely used in **AI applications**:
+  - NLP (Machine Translation, Text Generation)  
+  - Game AI  
+  - Pathfinding in large graphs
+
+---
+
+# 8️⃣ Summary
+
+- Beam Search = **Level-wise Best-First with limited memory**  
+- Heuristic-driven  
+- Beam width k is crucial for performance  
+- Faster than Best-First Search for large search spaces  
+- Not guaranteed optimal, but practical for huge search problems  
+
+---
+
+# END OF BEAM SEARCH ALGORITHM FILE
+# ======================================================

@@ -1,0 +1,125 @@
+# ======================================================
+# BEST-FIRST SEARCH (Greedy Best-First Search)
+# ======================================================
+
+# 1️⃣ Concept
+
+Best-First Search (Greedy) is a **graph/tree search algorithm** 
+that always selects the next node to explore based on a **heuristic estimate** 
+to the goal. It does **not consider path cost**, only heuristic (h(n)).
+
+Key Points:
+- Uses **priority queue** sorted by heuristic
+- Always expands the **most promising node** first
+- Can fail to find optimal path if heuristic is not admissible
+
+---
+
+# 2️⃣ Example Graph with Heuristic Values
+
+        A(h=4)
+       /     \
+   B(h=2)    C(h=5)
+    /  \        \
+ D(h=6) E(h=1)  F(h=3)
+
+Goal Node: E
+Heuristic h(n) = estimated cost from node to goal
+
+Edges: A-B, A-C, B-D, B-E, C-F
+
+---
+
+# 3️⃣ Priority Queue Concept
+
+- Queue stores nodes based on heuristic value h(n)
+- Node with **lowest h(n)** is expanded next
+
+Initial Queue: [(A, 4)]  
+
+---
+
+# 4️⃣ Step-by-Step Execution
+
+## Step 0: Start at A
+Queue: [(A, 4)]
+Visited: []
+
+Pop A → expand neighbors B(h=2), C(h=5)
+Queue: [(B, 2), (C, 5)]
+Visited: [A]
+
+---
+
+## Step 1: Pop B (h=2)
+Expand neighbors D(h=6), E(h=1)  (A already visited)
+Queue: [(E, 1), (C, 5), (D, 6)]
+Visited: [A, B]
+
+---
+
+## Step 2: Pop E (h=1)
+Goal Found ✅
+Queue: [(C, 5), (D, 6)]
+Visited: [A, B, E]
+
+---
+
+# 5️⃣ Best-First Search Traversal Order
+
+A → B → E (Goal reached)
+
+---
+
+# 6️⃣ Priority Queue Visualization
+
+Step-by-Step:
+
+1. Start:
+Queue: [(A, 4)]
+
+2. Expand A:
+Queue: [(B, 2), (C, 5)]
+
+3. Expand B:
+Queue: [(E, 1), (C, 5), (D, 6)]
+
+4. Expand E:
+Queue: [(C, 5), (D, 6)]
+Goal Found.
+
+---
+
+# 7️⃣ Notes
+
+- Best-First Search uses **heuristic only**, ignores path cost
+- **Optimal?** Not guaranteed unless heuristic is admissible
+- **Time Complexity:** O(b^m) (can be exponential)
+- **Space Complexity:** O(b^m) (all generated nodes in memory)
+- Often used with A* for optimal search
+- Advantage: Quickly finds a goal if heuristic is good
+
+---
+
+# 8️⃣ Summary Table
+
+| Node | Heuristic h(n) |
+|------|----------------|
+| A    | 4              |
+| B    | 2              |
+| C    | 5              |
+| D    | 6              |
+| E    | 1              |
+| F    | 3              |
+
+---
+
+# 9️⃣ Graph Diagram (ASCII)
+
+        A(4)
+       /     \
+   B(2)      C(5)
+   /   \       \
+ D(6)  E(1)    F(3)
+
+Goal: E

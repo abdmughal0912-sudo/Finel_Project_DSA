@@ -1,0 +1,41 @@
+# AVL Tree Rotations
+
+1. Right Rotation (LL Case)
+   - Occurs when left subtree is too tall (Left-Left imbalance)
+
+      Before Rotation:            After Rotation:
+           30                        20
+          /                         /  \
+         20                        10   30
+        /  \
+       10
+
+2. Left Rotation (RR Case)
+   - Occurs when right subtree is too tall (Right-Right imbalance)
+
+      Before Rotation:            After Rotation:
+           10                        20
+             \                      /  \
+             20                    10   30
+               \
+               30
+
+3. Left-Right Rotation (LR Case)
+   - Occurs when left child’s right subtree is taller
+
+      Before Rotation:            After First Rotation:       After Second Rotation:
+           30                        30                         25
+          /                         /                          /  \
+         10                        25                        10   30
+           \                       /
+            25                    10
+
+4. Right-Left Rotation (RL Case)
+   - Occurs when right child’s left subtree is taller
+
+      Before Rotation:            After First Rotation:       After Second Rotation:
+           10                        10                         25
+             \                         \                       /  \
+             30                        25                     10   30
+            /                          \
+          25                            30

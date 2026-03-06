@@ -1,0 +1,27 @@
+# SINGLY LINKED LIST
+
+Concept:
+- Each node contains:
+  1. Data
+  2. Pointer to Next node
+- Nodes are not stored in contiguous memory
+
+Structure:
+
+Head
+  |
+  v
++------+    +------+    +------+    +------+
+| 10 |  o---->| 20 |  o---->| 30 |  o---->| 40 |  NULL
++------+    +------+    +------+    +------+
+
+Node Format:
++------------+
+| Data | Next|
++------------+
+
+Key Properties:
+- Access → O(n)
+- Insert at head → O(1)
+- Delete at head → O(1)
+- Space Complexity → O(n)

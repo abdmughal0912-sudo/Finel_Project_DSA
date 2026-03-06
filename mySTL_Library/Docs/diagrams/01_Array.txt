@@ -1,0 +1,21 @@
+# ARRAY (Contiguous Memory Structure)
+
+Concept:
+- Stores elements in continuous memory locations
+- Access using index
+- Fixed size (static) or dynamic resizing (ArrayList)
+
+Memory Representation:
+
+Index:    0      1      2      3      4
+        -----------------------------------
+Array:  | 10 |  20 |  30 |  40 |  50 |
+        -----------------------------------
+
+Address: 1000   1004   1008   1012   1016
+         (Example memory addresses)
+
+Key Properties:
+- Random Access → O(1)
+- Insert/Delete (middle) → O(n)
+- Space Complexity → O(n)

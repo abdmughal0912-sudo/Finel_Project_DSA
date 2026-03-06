@@ -1,0 +1,158 @@
+# ======================================================
+# HEURISTIC METHODS AND 8-PUZZLE PROBLEM
+# ======================================================
+
+# 1️⃣ HEURISTIC METHOD (Overview)
+
+- A heuristic is an **estimate of the cost from a node to the goal**.
+- Used in **informed search algorithms** like:
+    - Greedy Best-First Search
+    - A* Search
+- Helps **guide the search** towards the goal efficiently.
+
+Key Idea:
+- Each node n has heuristic value h(n)
+- Lower h(n) → node is closer to the goal
+
+---
+
+# 2️⃣ 8-PUZZLE PROBLEM
+
+- 3x3 sliding puzzle with 8 numbered tiles and 1 blank space
+- Goal: arrange tiles in order
+
+Goal State:
+
++---+---+---+
+| 1 | 2 | 3 |
++---+---+---+
+| 4 | 5 | 6 |
++---+---+---+
+| 7 | 8 |   |
++---+---+---+
+
+Initial State (Example):
+
++---+---+---+
+| 2 | 8 | 3 |
++---+---+---+
+| 1 | 6 | 4 |
++---+---+---+
+| 7 |   | 5 |
++---+---+---+
+
+---
+
+# 3️⃣ Heuristic Functions for 8-Puzzle
+
+1. **Misplaced Tiles (h1)**
+   - Count tiles not in their goal position
+   - Example: Initial state above
+     - Misplaced tiles: 2, 8, 3, 1, 6, 4, 5 → 7 tiles
+     - h1 = 7
+
+2. **Manhattan Distance (h2)**
+   - Sum of distances of tiles from goal positions
+   - Distance = |current_row - goal_row| + |current_col - goal_col|
+   - Example: Initial state above
+     - Tile 2: distance = 1
+     - Tile 8: distance = 2
+     - Tile 3: distance = 0
+     - ...
+     - Total h2 = 12 (example)
+
+---
+
+# 4️⃣ 8-Puzzle Moves
+
+- Blank tile can move:
+    - Up
+    - Down
+    - Left
+    - Right
+- Each move generates a new state
+- Heuristic guides **which state to explore next**
+
+---
+
+# 5️⃣ Step-by-Step Example (Greedy Best-First using h1)
+
+Initial State (h1=7):
+
++---+---+---+
+| 2 | 8 | 3 |
++---+---+---+
+| 1 | 6 | 4 |
++---+---+---+
+| 7 |   | 5 |
++---+---+---+
+
+Step 1: Move blank Left → new state (calculate h1)
+Step 2: Move blank Up → new state (calculate h1)
+Step 3: Select state with **lowest h1**  
+Step 4: Repeat until Goal reached
+
+Traversal order guided by heuristic.
+
+---
+
+# 6️⃣ ASCII Diagram for Initial State & Goal
+
+Initial State:
+
+    +---+---+---+
+    | 2 | 8 | 3 |
+    +---+---+---+
+    | 1 | 6 | 4 |
+    +---+---+---+
+    | 7 |   | 5 |
+    +---+---+---+
+
+Goal State:
+
+    +---+---+---+
+    | 1 | 2 | 3 |
+    +---+---+---+
+    | 4 | 5 | 6 |
+    +---+---+---+
+    | 7 | 8 |   |
+    +---+---+---+
+
+---
+
+# 7️⃣ Heuristic Search Tree (Partial Example)
+
+                   [2 8 3 | 1 6 4 | 7 _ 5] h=7
+                    /             \
+        [2 _ 3 | 1 8 4 | 7 6 5] h=5  [2 8 3 | 1 6 4 | _ 7 5] h=6
+             /                               \
+   [ _ 2 3 | 1 8 4 | 7 6 5] h=6           [2 8 3 | _ 6 4 | 1 7 5] h=4
+
+- Nodes represent puzzle states
+- Branches = possible moves
+- Heuristic guides **which branch to explore first**
+
+---
+
+# 8️⃣ Notes
+
+- Heuristic allows **informed search**
+- Reduces nodes explored compared to uninformed search (like DFS/BFS)
+- **Admissible heuristic** → never overestimates cost → guarantees optimal solution
+- Misplaced Tiles → simple but less accurate
+- Manhattan Distance → more accurate, commonly used
+
+---
+
+# 9️⃣ References / Usage
+
+- Used in **AI search problems**, **pathfinding**, **puzzle solving**
+- Common algorithms using heuristics:
+    - Greedy Best-First Search
+    - A* Search
+    - Iterative Deepening A*
+
+---
+
+# END OF HEURISTIC 8-PUZZLE FILE
+# ======================================================

@@ -1,0 +1,239 @@
+# ============================================================
+#                HILL CLIMBING ALGORITHM
+# ============================================================
+
+---------------------------------------------------------------
+1️⃣ INTRODUCTION
+---------------------------------------------------------------
+
+Hill Climbing is a heuristic search algorithm used for
+optimization problems. It is a greedy local search algorithm
+that continuously moves toward a better state (higher value
+or lower cost) until no better neighbor exists.
+
+It is called "Hill Climbing" because it is like climbing a hill
+to reach the top (maximum value).
+
+Used In:
+- Artificial Intelligence
+- Optimization Problems
+- 8-Puzzle
+- Traveling Salesman Problem (TSP)
+- Scheduling Problems
+- Machine Learning (Feature Selection)
+
+---------------------------------------------------------------
+2️⃣ BASIC IDEA
+---------------------------------------------------------------
+
+1. Start with an initial state
+2. Evaluate neighboring states
+3. Move to the best neighbor
+4. Repeat until no improvement is possible
+
+It stops when:
+- Goal state is reached
+- No better neighbor exists (Local Maximum)
+
+---------------------------------------------------------------
+3️⃣ TYPES OF HILL CLIMBING
+---------------------------------------------------------------
+
+1. Simple Hill Climbing
+   - Choose the first better neighbor
+   - Faster but may miss best solution
+
+2. Steepest-Ascent Hill Climbing
+   - Evaluate all neighbors
+   - Choose the best among them
+
+3. Stochastic Hill Climbing
+   - Randomly select a better neighbor
+
+4. Random Restart Hill Climbing
+   - Restart algorithm from random states
+   - Helps escape local maxima
+
+---------------------------------------------------------------
+4️⃣ ALGORITHM (PSEUDOCODE)
+---------------------------------------------------------------
+
+function HillClimbing(problem):
+    current = initial_state
+    loop:
+        neighbor = best_successor(current)
+        if value(neighbor) <= value(current):
+            return current
+        current = neighbor
+
+---------------------------------------------------------------
+5️⃣ EXAMPLE GRAPH WITH HEURISTIC VALUES
+---------------------------------------------------------------
+
+We want to maximize value:
+
+              A(10)
+             /     \
+        B(12)      C(9)
+         /  \         \
+    D(15)  E(8)      F(7)
+        |
+      G(14)
+
+Goal: Highest value node
+
+---------------------------------------------------------------
+6️⃣ STEP-BY-STEP EXECUTION
+---------------------------------------------------------------
+
+Start at A(10)
+
+Step 1:
+Neighbors: B(12), C(9)
+Choose B(12)
+
+Step 2:
+Neighbors of B: D(15), E(8)
+Choose D(15)
+
+Step 3:
+Neighbors of D: G(14)
+14 < 15 → No improvement
+
+STOP.
+
+Solution Found: D(15)
+
+---------------------------------------------------------------
+7️⃣ LOCAL MAXIMA PROBLEM
+---------------------------------------------------------------
+
+Consider this structure:
+
+              A(5)
+             /    \
+        B(7)      C(6)
+          |
+        D(8)
+          |
+        E(4)
+
+If algorithm starts at C(6),
+No better neighbor exists.
+It stops at C(6).
+
+But D(8) is global maximum.
+
+C(6) is LOCAL MAXIMUM.
+
+---------------------------------------------------------------
+8️⃣ PROBLEMS / LIMITATIONS
+---------------------------------------------------------------
+
+1. Local Maximum
+   - Stops at a peak lower than global maximum
+
+2. Plateau
+   - Flat area where all neighbors have same value
+
+3. Ridge
+   - Indirect path required to reach higher value
+
+---------------------------------------------------------------
+9️⃣ VISUALIZATION OF PROBLEMS
+---------------------------------------------------------------
+
+Local Maximum:
+
+        /\        <-- Global Max
+       /  \
+      /    \__
+            ^
+            |
+        Local Max
+
+Plateau:
+
+        ________
+       |        |
+       |        |
+       |________|
+
+Ridge:
+
+        /\
+       /  \__
+      /       \
+            (Requires sideways move)
+
+---------------------------------------------------------------
+🔟 CONDITIONS FOR TERMINATION
+---------------------------------------------------------------
+
+Hill Climbing stops when:
+
+1. Goal state reached
+2. No better neighbor exists
+3. Maximum iterations reached
+4. Plateau detected
+5. Time limit exceeded
+
+---------------------------------------------------------------
+11️⃣ COMPLEXITY ANALYSIS
+---------------------------------------------------------------
+
+Time Complexity:
+O(b * m)
+
+b = branching factor
+m = maximum number of steps
+
+Space Complexity:
+O(1)
+
+Reason:
+Only current state is stored.
+
+---------------------------------------------------------------
+12️⃣ COMPARISON WITH OTHER SEARCH METHODS
+---------------------------------------------------------------
+
+Algorithm          | Memory | Optimal | Complete
+------------------------------------------------
+BFS                | High   | Yes     | Yes
+DFS                | Low    | No      | No
+Best First Search  | High   | No      | No
+Hill Climbing      | Very Low | No   | No
+
+---------------------------------------------------------------
+13️⃣ ADVANTAGES
+---------------------------------------------------------------
+
+✔ Very low memory usage
+✔ Simple to implement
+✔ Fast for small problems
+✔ Good for optimization problems
+
+---------------------------------------------------------------
+14️⃣ DISADVANTAGES
+---------------------------------------------------------------
+
+✘ Not guaranteed optimal
+✘ Can get stuck in local maximum
+✘ Not complete
+✘ Depends heavily on heuristic
+
+---------------------------------------------------------------
+15️⃣ REAL-WORLD APPLICATIONS
+---------------------------------------------------------------
+
+- Artificial Intelligence
+- Neural Network Training
+- Scheduling Problems
+- Robotics Path Planning
+- Game AI
+- Optimization Problems
+
+---------------------------------------------------------------
+# END OF HILL CLIMBING ALGORITHM FILE
+# ============================================================

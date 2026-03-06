@@ -1,0 +1,22 @@
+# DOUBLY LINKED LIST
+
+Concept:
+- Each node contains:
+  1. Previous pointer
+  2. Data
+  3. Next pointer
+
+Structure:
+
+NULL <----> [10] <----> [20] <----> [30] <----> [40] <----> NULL
+
+Detailed Node View:
+
++-------------------+
+| Prev | Data | Next|
++-------------------+
+
+Key Properties:
+- Forward and backward traversal
+- Insert/Delete at known node → O(1)
+- Space Complexity → O(n)

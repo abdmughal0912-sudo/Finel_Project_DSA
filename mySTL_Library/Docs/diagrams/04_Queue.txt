@@ -1,0 +1,19 @@
+# QUEUE (First In First Out)
+
+Concept:
+- Insert at REAR
+- Remove from FRONT
+
+Structure:
+
+FRONT                                    REAR
+  |                                         |
+  v                                         v
++------+   +------+   +------+   +------+   +------+
+|  10  |   |  20  |   |  30  |   |  40  |   |  50  |
++------+   +------+   +------+   +------+   +------+
+
+Operations:
+- Enqueue (Insert at rear) → O(1)
+- Dequeue (Remove from front) → O(1)
+- Space Complexity → O(n)

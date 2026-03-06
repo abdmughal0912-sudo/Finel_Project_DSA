@@ -1,0 +1,74 @@
+# Tree Types Diagram
+
+1. Binary Tree
+   - Each node has at most 2 children.
+
+         10
+        /  \
+       5    20
+      / \   /
+     3   7 15
+
+2. Binary Search Tree (BST)
+   - Left child < Parent < Right child
+   - Efficient for search, insert, delete
+
+         10
+        /  \
+       5    20
+      / \   /
+     3   7 15
+
+3. AVL Tree
+   - Self-balancing BST
+   - Balance factor of each node = height(left) - height(right) ∈ {-1,0,1}
+
+         10
+        /  \
+       5    20
+      / \   /
+     3   7 15
+    (balanced after rotations if needed)
+
+4. Red-Black Tree
+   - Self-balancing BST with color property (Red/Black)
+   - Ensures height ≤ 2*log(n+1)
+
+         10B
+        /   \
+       5R    20B
+      / \    /
+     3B 7B  15R
+
+5. Heap (Max-Heap)
+   - Complete binary tree
+   - Parent ≥ Children
+   - Used in priority queues
+
+         50
+        /  \
+       30   40
+      / \   /
+     10 20 35
+
+6. Heap (Min-Heap)
+   - Complete binary tree
+   - Parent ≤ Children
+
+         10
+        /  \
+       20   15
+      / \   /
+     30 40 35
+
+7. Trie (Prefix Tree)
+   - Multi-way tree for strings
+   - Nodes store characters
+
+        root
+       /  \
+      c    b
+     /      \
+    a        a
+   / \        \
+  t   r        t

@@ -1,0 +1,144 @@
+# ============================================
+# ITERATIVE COST SEARCH / UNIFORM COST SEARCH (UCS)
+# ============================================
+
+# 1️⃣ Graph Example (Weighted Graph)
+
+        A
+       / \
+    2 /   \ 3
+     B     C
+    / \     \
+   4   1     5
+   D   E     F
+
+Vertices: A, B, C, D, E, F
+Edges with costs: 
+(A-B:2), (A-C:3), (B-D:4), (B-E:1), (C-F:5)
+
+Start Node: A
+Goal Node: F
+
+---
+
+# 2️⃣ UCS Concept
+
+- UCS is **Dijkstra-like algorithm** for finding the lowest-cost path
+- Uses a **priority queue (min-heap)** based on cumulative path cost
+- Steps:
+  1. Initialize queue with start node (cost 0)
+  2. Pop node with **lowest path cost**
+  3. Expand neighbors
+  4. Update cumulative costs for neighbors if smaller than existing
+  5. Repeat until goal reached
+
+---
+
+# 3️⃣ Step-by-Step UCS Traversal
+
+## Step 0: Initialization
+
+Priority Queue: [(A, 0)]
+Visited: []
+
+---
+
+## Step 1: Pop A (cost 0), expand neighbors B (cost 2) and C (cost 3)
+
+Queue: [(B, 2), (C, 3)]
+Visited: [A]
+
+---
+
+## Step 2: Pop B (cost 2), expand neighbors D (cost 6) and E (cost 3)
+
+Queue: [(C, 3), (E, 3), (D, 6)]
+Visited: [A, B]
+
+---
+
+## Step 3: Pop C (cost 3), expand neighbor F (cost 8)
+
+Queue: [(E, 3), (D, 6), (F, 8)]
+Visited: [A, B, C]
+
+---
+
+## Step 4: Pop E (cost 3), no new neighbors (B already visited)
+
+Queue: [(D, 6), (F, 8)]
+Visited: [A, B, C, E]
+
+---
+
+## Step 5: Pop D (cost 6), no new neighbors (B visited)
+
+Queue: [(F, 8)]
+Visited: [A, B, C, E, D]
+
+---
+
+## Step 6: Pop F (cost 8), Goal Reached ✅
+
+Visited: [A, B, C, E, D, F]
+
+---
+
+# 4️⃣ UCS Path Found
+
+- Path with lowest cost: **A → B → E** (if goal was E)
+- Path cost: cumulative cost = 3
+- If goal F: **A → C → F**, cost = 8
+
+---
+
+# 5️⃣ UCS Queue Visualization (Priority Queue)
+
+Step-by-Step:
+
+1. Start:
+Queue: [(A, 0)]
+
+2. After expanding A:
+Queue: [(B, 2), (C, 3)]
+
+3. After expanding B:
+Queue: [(C, 3), (E, 3), (D, 6)]
+
+4. After expanding C:
+Queue: [(E, 3), (D, 6), (F, 8)]
+
+5. After expanding E:
+Queue: [(D, 6), (F, 8)]
+
+6. After expanding D:
+Queue: [(F, 8)]
+
+7. After expanding F:
+Queue: []
+Goal reached.
+
+---
+
+# 6️⃣ Notes
+
+- UCS is **optimal** (always finds the lowest-cost path)
+- Uses **priority queue** for selecting next node
+- Time Complexity: O(E + V log V) (with min-heap)
+- Space Complexity: O(V)
+- Suitable for weighted graphs with non-negative edge costs
+- Generalization of BFS when **edge costs ≠ 1**
+
+---
+
+# 7️⃣ Optional Graph Diagram (ASCII)
+
+Graph with costs:
+
+        A
+       / \
+    2 /   \ 3
+     B     C
+    / \     \
+   4   1     5
+   D   E     F

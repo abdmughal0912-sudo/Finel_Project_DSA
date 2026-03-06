@@ -1,0 +1,112 @@
+# ============================================
+# BREADTH-FIRST SEARCH (BFS) DIAGRAM
+# ============================================
+
+# 1️⃣ Graph Example (Undirected)
+
+        A
+       / \
+      B   C
+     / \   \
+    D   E   F
+
+Vertices: A, B, C, D, E, F
+Edges: (A-B), (A-C), (B-D), (B-E), (C-F)
+
+---
+
+# 2️⃣ BFS Algorithm Concept
+
+- BFS uses a **queue** to explore the graph level by level.
+- Steps:
+  1. Start from source node
+  2. Visit all neighbors (enqueue)
+  3. Dequeue next node and repeat
+- Keeps track of visited nodes to avoid revisiting.
+
+---
+
+# 3️⃣ BFS Step-by-Step (Starting from A)
+
+Queue: []
+Visited: []
+
+Step 1:
+- Start at A
+- Enqueue A
+Queue: [A]
+Visited: [A]
+
+Step 2:
+- Dequeue A, explore neighbors B, C
+- Enqueue unvisited neighbors
+Queue: [B, C]
+Visited: [A, B, C]
+
+Step 3:
+- Dequeue B, explore neighbors D, E (A already visited)
+- Enqueue unvisited neighbors
+Queue: [C, D, E]
+Visited: [A, B, C, D, E]
+
+Step 4:
+- Dequeue C, explore neighbor F (A already visited)
+- Enqueue unvisited neighbors
+Queue: [D, E, F]
+Visited: [A, B, C, D, E, F]
+
+Step 5:
+- Dequeue D (neighbors B already visited)
+Queue: [E, F]
+Visited: [A, B, C, D, E, F]
+
+Step 6:
+- Dequeue E (neighbors B already visited)
+Queue: [F]
+Visited: [A, B, C, D, E, F]
+
+Step 7:
+- Dequeue F (neighbors C already visited)
+Queue: []
+Visited: [A, B, C, D, E, F]
+
+---
+
+# 4️⃣ BFS Traversal Order
+
+A → B → C → D → E → F
+
+---
+
+# 5️⃣ BFS Queue Visualization
+
+Initial:
+
+Queue: []             Visited: []
+
+After visiting A:
+
+Queue: [A]             Visited: [A]
+
+After visiting neighbors of A:
+
+Queue: [B, C]          Visited: [A, B, C]
+
+After visiting neighbors of B:
+
+Queue: [C, D, E]       Visited: [A, B, C, D, E]
+
+After visiting neighbors of C:
+
+Queue: [D, E, F]       Visited: [A, B, C, D, E, F]
+
+Continue until queue empty.
+
+---
+
+# Notes:
+
+- BFS is **level-order traversal** for graphs.
+- Time Complexity: O(V + E)
+- Space Complexity: O(V) (queue + visited set)
+- Works for **connected and disconnected graphs** (run BFS for each unvisited vertex).

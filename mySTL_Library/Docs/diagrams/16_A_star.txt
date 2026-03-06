@@ -1,0 +1,188 @@
+# ============================================================
+#                   A* ALGORITHM
+# ============================================================
+
+---------------------------------------------------------------
+1️⃣ INTRODUCTION
+---------------------------------------------------------------
+
+- A* (A-Star) is an **informed search algorithm** used to find 
+  the **shortest path** from a start node to a goal node.
+- Combines **uniform-cost search** and **greedy best-first search**:
+  - g(n) = cost from start to node n
+  - h(n) = heuristic estimate from n to goal
+  - f(n) = g(n) + h(n) → total estimated cost
+
+Key Features:
+- Finds optimal path if heuristic h(n) is **admissible** (never overestimates)
+- Efficient for graphs, grids, and pathfinding
+
+---
+
+---------------------------------------------------------------
+2️⃣ FORMULA
+---------------------------------------------------------------
+
+f(n) = g(n) + h(n)
+
+Where:
+- g(n) = cost from start to current node n
+- h(n) = estimated cost from n to goal (heuristic)
+- f(n) = total estimated cost for node n
+
+---
+
+---------------------------------------------------------------
+3️⃣ EXAMPLE GRAPH WITH HEURISTIC
+---------------------------------------------------------------
+
+Weighted Graph with heuristic values:
+
+        A
+       / \
+     B(4) C(2)
+    / \     \
+  D(6) E(2)  F(1)
+           \
+            G(0)   (Goal)
+
+Edges with costs:
+- A-B = 1, A-C = 3
+- B-D = 2, B-E = 2
+- C-F = 4
+- E-G = 3
+- F-G = 2
+
+Heuristic (h(n)) = estimated cost to goal G
+
+---
+
+---------------------------------------------------------------
+4️⃣ A* ALGORITHM STEPS
+---------------------------------------------------------------
+
+1. Initialize Open List with start node A
+2. Initialize Closed List as empty
+3. Loop:
+   a. Select node n from Open List with lowest f(n)
+   b. If n is goal → return path
+   c. Move n to Closed List
+   d. Generate successors of n
+   e. For each successor:
+       - If in Closed List with lower f → ignore
+       - If in Open List with higher f → update
+       - Else → add to Open List
+4. Repeat until Open List empty or goal found
+
+---
+
+---------------------------------------------------------------
+5️⃣ STEP-BY-STEP EXECUTION
+---------------------------------------------------------------
+
+Start Node: A
+Goal Node: G
+
+Open List: [(A, f=0+?) → compute below]  
+Closed List: []
+
+---
+
+Step 1:
+- Current: A (g=0, h=5, f=5)  
+- Expand neighbors: B, C
+- g(B)=1, h(B)=4, f(B)=5  
+- g(C)=3, h(C)=2, f(C)=5  
+Open List: [B(f=5), C(f=5)]  
+Closed List: [A]
+
+---
+
+Step 2:
+- Choose B (lowest f=5)  
+- Expand neighbors: D, E
+- g(D)=1+2=3, h(D)=6, f(D)=9  
+- g(E)=1+2=3, h(E)=2, f(E)=5  
+Open List: [C(f=5), E(f=5), D(f=9)]  
+Closed List: [A, B]
+
+---
+
+Step 3:
+- Choose C(f=5)  
+- Expand neighbor F: g(F)=3+4=7, h(F)=1, f(F)=8  
+Open List: [E(f=5), D(f=9), F(f=8)]  
+Closed List: [A, B, C]
+
+---
+
+Step 4:
+- Choose E(f=5)  
+- Expand neighbor G: g(G)=3+3=6, h(G)=0, f(G)=6  
+Open List: [G(f=6), D(f=9), F(f=8)]  
+Closed List: [A, B, C, E]
+
+---
+
+Step 5:
+- Choose G(f=6) → Goal reached ✅  
+- Path Found: A → B → E → G  
+- Total Cost = 6
+
+---
+
+---------------------------------------------------------------
+6️⃣ OPEN / CLOSED LIST VISUALIZATION
+---------------------------------------------------------------
+
+Step | Open List               | Closed List
+-----|------------------------|-------------
+1    | B(f=5), C(f=5)         | A
+2    | C(f=5), E(f=5), D(f=9) | A, B
+3    | E(f=5), D(f=9), F(f=8) | A, B, C
+4    | G(f=6), D(f=9), F(f=8) | A, B, C, E
+5    | -                       | A, B, C, E, G (Goal Found)
+
+---
+
+---------------------------------------------------------------
+7️⃣ ASCII GRAPH DIAGRAM
+---------------------------------------------------------------
+
+        A
+       / \
+      B     C
+     / \     \
+    D   E     F
+         \
+          G (Goal)
+
+Heuristic h(n) values:
+
+- h(A)=5, h(B)=4, h(C)=2, h(D)=6, h(E)=2, h(F)=1, h(G)=0
+
+Edges with costs:
+
+- A-B=1, A-C=3  
+- B-D=2, B-E=2  
+- C-F=4  
+- E-G=3  
+- F-G=2
+
+---
+
+---------------------------------------------------------------
+8️⃣ NOTES
+---------------------------------------------------------------
+
+- A* is **complete** and **optimal** if heuristic is admissible
+- Time Complexity: O(b^d) in worst case (b=branching factor, d=depth)
+- Space Complexity: O(b^d) (stores all generated nodes)
+- Heuristic quality affects performance:
+    - h(n)=0 → reduces to Uniform Cost Search
+    - Accurate h(n) → faster convergence
+
+---
+
+# END OF A* ALGORITHM FILE
+# ============================================================

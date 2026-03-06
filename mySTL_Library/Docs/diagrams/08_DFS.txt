@@ -1,0 +1,111 @@
+# ============================================
+# DEPTH-FIRST SEARCH (DFS) DIAGRAM
+# ============================================
+
+# 1️⃣ Graph Example (Undirected)
+
+        A
+       / \
+      B   C
+     / \   \
+    D   E   F
+
+Vertices: A, B, C, D, E, F
+Edges: (A-B), (A-C), (B-D), (B-E), (C-F)
+
+---
+
+# 2️⃣ DFS Algorithm Concept
+
+- DFS explores as **deep as possible along each branch** before backtracking.
+- Can be implemented:
+  - Recursively (call stack)
+  - Iteratively using a stack
+- Steps:
+  1. Start at source node
+  2. Visit node and mark as visited
+  3. Explore unvisited neighbor (push to stack)
+  4. Backtrack when no unvisited neighbors
+
+---
+
+# 3️⃣ DFS Step-by-Step (Starting from A, Iterative using Stack)
+
+Stack: []
+Visited: []
+
+Step 1:
+- Start at A, push onto stack
+Stack: [A]
+Visited: [A]
+
+Step 2:
+- Pop A, explore neighbors B, C
+- Push unvisited neighbors (push C first, then B for left-first)
+Stack: [C, B]
+Visited: [A]
+
+Step 3:
+- Pop B, explore neighbors D, E (A already visited)
+- Push unvisited neighbors (E then D)
+Stack: [C, E, D]
+Visited: [A, B]
+
+Step 4:
+- Pop D (neighbors B visited)
+Stack: [C, E]
+Visited: [A, B, D]
+
+Step 5:
+- Pop E (neighbors B visited)
+Stack: [C]
+Visited: [A, B, D, E]
+
+Step 6:
+- Pop C, explore neighbor F (A visited)
+- Push unvisited neighbors
+Stack: [F]
+Visited: [A, B, D, E, C]
+
+Step 7:
+- Pop F (neighbor C visited)
+Stack: []
+Visited: [A, B, D, E, C, F]
+
+---
+
+# 4️⃣ DFS Traversal Order
+
+A → B → D → E → C → F
+
+---
+
+# 5️⃣ DFS Stack Visualization
+
+Initial:
+
+Stack: []             Visited: []
+
+After starting at A:
+
+Stack: [A]            Visited: [A]
+
+After pushing neighbors of A:
+
+Stack: [C, B]         Visited: [A]
+
+After visiting B and pushing its neighbors:
+
+Stack: [C, E, D]      Visited: [A, B]
+
+Continue until stack empty.
+
+---
+
+# Notes:
+
+- DFS is **depth-first traversal** of a graph.
+- Can be implemented recursively or iteratively.
+- Time Complexity: O(V + E)
+- Space Complexity: O(V) (stack + visited set)
+- Works for **connected and disconnected graphs** (run DFS for each unvisited vertex).

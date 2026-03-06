@@ -1,0 +1,156 @@
+# ============================================
+# GRAPH DATA STRUCTURES DIAGRAMS
+# ============================================
+
+# 1️⃣ UNDIRECTED GRAPH
+
+Example Graph:
+
+        A
+       / \
+      B---C
+       \   \
+        D---E
+
+Vertices: A, B, C, D, E
+Edges: (A-B), (A-C), (B-C), (B-D), (C-E), (D-E)
+
+---
+
+## Adjacency List Representation
+
+A -> B -> C
+B -> A -> C -> D
+C -> A -> B -> E
+D -> B -> E
+E -> C -> D
+
+Notes:
+- Each vertex stores a list of its neighbors
+- Efficient for sparse graphs
+- Space Complexity → O(V + E)
+
+---
+
+## Adjacency Matrix Representation
+
+      A  B  C  D  E
+   -----------------
+A |  0  1  1  0  0
+B |  1  0  1  1  0
+C |  1  1  0  0  1
+D |  0  1  0  0  1
+E |  0  0  1  1  0
+
+Notes:
+- Row i, Column j → 1 if edge exists between vertex i and j
+- Easy to check edge existence → O(1)
+- Space Complexity → O(V²)
+
+---
+
+# 2️⃣ DIRECTED GRAPH
+
+Example Graph:
+
+        A → B → C
+        ↓         ↑
+        D --------
+
+Edges: (A→B), (B→C), (A→D), (D→C)
+
+---
+
+## Adjacency List Representation
+
+A -> B -> D
+B -> C
+C -> -
+D -> C
+
+Notes:
+- Direction matters; only outgoing edges are listed
+- Space Complexity → O(V + E)
+
+---
+
+## Adjacency Matrix Representation
+
+      A  B  C  D
+   ----------------
+A |  0  1  0  1
+B |  0  0  1  0
+C |  0  0  0  0
+D |  0  0  1  0
+
+Notes:
+- Row i, Column j → 1 if there is an edge from i → j
+- Space Complexity → O(V²)
+
+---
+
+# 3️⃣ WEIGHTED UNDIRECTED GRAPH
+
+Example Graph:
+
+        A
+       / \
+   2   B---C 3
+       \   \
+        D---E
+           1
+
+Edges with weights:
+(A-B:2), (A-C:3), (B-C:3), (B-D:4), (C-E:3), (D-E:1)
+
+---
+
+## Weighted Adjacency List
+
+A -> B(2) -> C(3)
+B -> A(2) -> C(3) -> D(4)
+C -> A(3) -> B(3) -> E(3)
+D -> B(4) -> E(1)
+E -> C(3) -> D(1)
+
+---
+
+## Weighted Adjacency Matrix
+
+      A  B  C  D  E
+   -----------------
+A |  0  2  3  0  0
+B |  2  0  3  4  0
+C |  3  3  0  0  3
+D |  0  4  0  0  1
+E |  0  0  3  1  0
+
+---
+
+# 4️⃣ NOTES ON GRAPH OPERATIONS
+
+- BFS (Breadth-First Search)
+  - Time Complexity: O(V + E)
+  - Space Complexity: O(V)
+  - Explores level by level
+
+- DFS (Depth-First Search)
+  - Time Complexity: O(V + E)
+  - Space Complexity: O(V)
+  - Explores depth first
+
+- Dijkstra's Algorithm (Weighted Graph)
+  - Time Complexity: O(V²) (simple), O((V+E)logV) with min-heap
+  - Finds shortest path from source to all vertices
+
+- Prim's / Kruskal's Algorithm
+  - Time Complexity: O(E log V)
+  - Finds Minimum Spanning Tree
+
+- Detect Cycles
+  - Directed Graph: DFS with recursion stack
+  - Undirected Graph: Union-Find or DFS
+
+- Space Notes
+  - Adjacency List → O(V + E) (sparse graphs efficient)
+  - Adjacency Matrix → O(V²) (dense graphs efficient for edge checks)

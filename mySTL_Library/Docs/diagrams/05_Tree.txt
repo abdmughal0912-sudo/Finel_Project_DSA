@@ -1,0 +1,119 @@
+# Retry: Create a detailed Tree.txt file with multiple diagrams for STL project
+
+tree_content = """
+============================================================
+                        TREE DATA STRUCTURE
+============================================================
+
+1. INTRODUCTION
+------------------------------------------------------------
+A tree is a hierarchical data structure consisting of nodes.
+- Each node contains data and references to its child nodes.
+- The topmost node is called the root.
+- Nodes with no children are called leaves.
+
+Applications:
+- File system hierarchy
+- Expression parsing (AST)
+- Databases (B-Trees, AVL Trees)
+- AI search algorithms (decision trees)
+
+------------------------------------------------------------
+2. TERMINOLOGY
+------------------------------------------------------------
+- Root: Topmost node
+- Parent: Node with child nodes
+- Child: Node with a parent
+- Leaf: Node with no children
+- Sibling: Nodes with same parent
+- Depth: Levels from root to node
+- Height: Levels from node to deepest leaf
+- Subtree: A tree formed by a node and its descendants
+
+------------------------------------------------------------
+3. TYPES OF TREES
+------------------------------------------------------------
+1. Binary Tree: Each node has at most 2 children
+2. Binary Search Tree (BST): Left child < parent < right child
+3. Full Binary Tree: Every node has 0 or 2 children
+4. Complete Binary Tree: All levels filled except possibly last
+5. AVL Tree: Balanced BST with height difference ≤1
+6. N-ary Tree: Node can have N children
+7. Heap: Complete tree with parent-child priority
+
+------------------------------------------------------------
+4. BASIC OPERATIONS
+------------------------------------------------------------
+- Traversals:
+    - Preorder (Root, Left, Right)
+    - Inorder  (Left, Root, Right)
+    - Postorder(Left, Right, Root)
+    - Level Order (BFS)
+- Insertion
+- Deletion
+- Searching
+- Finding height/depth
+
+------------------------------------------------------------
+5. SAMPLE TREE DIAGRAMS
+------------------------------------------------------------
+
+5.1 Simple Binary Tree
+                [A]
+              /     \\
+           [B]       [C]
+          /   \\     /   \\
+       [D]     [E] [F]   [G]
+
+5.2 Binary Tree with Leaves
+                [A]
+              /     \\
+           [B]       [C]
+          /   \\        \\
+       [D]     [E]      [F]
+      /                 /
+    [H]               [I]
+
+5.3 N-ary Tree (3 children each)
+                   [A]
+             /      |       \\
+           [B]     [C]      [D]
+         /  |  \\          / | \\
+       [E] [F] [G]      [H] [I] [J]
+
+5.4 Binary Search Tree Example
+                [50]
+               /    \\
+            [30]     [70]
+           /   \\    /   \\
+        [20]   [40][60]  [80]
+
+5.5 Heap Example (Max-Heap)
+                [90]
+              /     \\
+           [70]       [80]
+          /   \\      /   \\
+       [40]   [60]  [30]  [50]
+
+------------------------------------------------------------
+6. EXAMPLES OF TRAVERSALS
+------------------------------------------------------------
+Binary Tree (from 5.1)
+
+Preorder: A B D E C F G
+Inorder: D B E A F C G
+Postorder: D E B F G C A
+Level Order: A B C D E F G
+
+------------------------------------------------------------
+7. NOTES
+------------------------------------------------------------
+- Trees are recursive in nature (subtrees)
+- Binary trees are widely used in STL implementations:
+    - std::set, std::map (Red-Black trees)
+- ASCII diagrams help visualize tree structure
+
+============================================================
+END OF TREE FILE
+============================================================
+"""

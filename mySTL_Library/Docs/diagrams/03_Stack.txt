@@ -1,0 +1,28 @@
+# STACK (Last In First Out)
+
+Concept:
+- Insert and remove from the TOP only
+
+Structure:
+
+        TOP
+         |
+         v
+       +------+
+       |  50  |
+       +------+
+       |  40  |
+       +------+
+       |  30  |
+       +------+
+       |  20  |
+       +------+
+       |  10  |
+       +------+
+        BOTTOM
+
+Operations:
+- Push (Insert) → O(1)
+- Pop (Remove) → O(1)
+- Peek → O(1)
+- Space Complexity → O(n)
